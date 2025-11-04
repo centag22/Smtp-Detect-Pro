@@ -1,0 +1,65 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="progress-container">
+    <div class="progress-header">
+        <h2><i class="fas fa-spinner fa-spin"></i> Processing Emails</h2>
+        <p>Job ID: {{ job_id }}</p>
+    </div>
+
+    <div class="progress-stats">
+        <div class="stat-box">
+            <div class="stat-number">{{ total }}</div>
+            <div class="stat-label">Total Emails</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-number">{{ processed }}</div>
+            <div class="stat-label">Processed</div>
+        </div>
+        <div class="stat-box success">
+            <div class="stat-number">{{ valid }}</div>
+            <div class="stat-label">Valid</div>
+        </div>
+        <div class="stat-box danger">
+            <div class="stat-number">{{ invalid }}</div>
+            <div class="stat-label">Invalid</div>
+        </div>
+    </div>
+
+    <div class="progress-bar-container">
+        <div class="progress-bar">
+            <div class="progress-bar-fill" style="width: {{ percent_complete }}%"></div>
+        </div>
+        <div class="progress-text">{{ percent_complete }}% Complete</div>
+    </div>
+
+    <div class="progress-actions">
+        <a href="{{ url_for('results', job_id=job_id) }}" class="btn btn-primary" id="view-results-btn" style="display: none;">
+            <i class="fas fa-chart-bar"></i> View Results
+        </a>
+        <a href="{{ url_for('cancel', job_id=job_id) }}" class="btn btn-danger">
+            <i class="fas fa-times"></i> Cancel Processing
+        </a>
+    </div>
+
+    <div class="progress-note">
+        <p><i class="fas fa-info-circle"></i> Processing may take several minutes for large files.</p>
+        <p>This page will automatically update every 5 seconds.</p>
+    </div>
+</div>
+
+<script>
+// Auto-refresh progress every 5 seconds
+setInterval(function() {
+    fetch("{{ url_for('progress_data', job_id=job_id) }}")
+        .then(response => response.json())
+        .then(data => {
+            if (data.completed) {
+                document.getElementById('view-results-btn').style.display = 'block';
+                window.location.href = "{{ url_for('results', job_id=job_id) }}";
+            }
+        })
+        .catch(error => console.error('Error:', error));
+}, 5000);
+</script>
+{% endblock %}

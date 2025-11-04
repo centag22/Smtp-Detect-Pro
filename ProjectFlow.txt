@@ -1,0 +1,16 @@
+smtp-detect-pro/
+│── app.py
+│── smtp_checker.py
+│── config.py
+│── requirements.txt
+│── runtime.txt
+│── .gitignore
+├── templates/
+│   ├── index.html
+│   ├── results.html
+│   └── layout.html
+└── static/
+    ├── css/
+    │   └── style.css
+    └── js/
+        └── script.js
